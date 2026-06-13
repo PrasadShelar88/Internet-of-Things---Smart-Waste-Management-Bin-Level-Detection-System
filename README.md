@@ -509,7 +509,7 @@ The **Smart Waste Management & Bin Level Detection System** is a practical IoT p
 
 ## 📜 License
 
-You are free to use, modify, and distribute this project for educational and personal learning purposes.
+This project is created for educational and academic purposes. You are free to use, modify, and distribute this project for educational and personal learning purposes.
 
 
 ---
