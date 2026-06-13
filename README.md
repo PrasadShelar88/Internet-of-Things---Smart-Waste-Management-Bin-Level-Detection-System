@@ -509,8 +509,6 @@ The **Smart Waste Management & Bin Level Detection System** is a practical IoT p
 
 ## 📜 License
 
-This project is licensed under the **MIT License**.
-
 You are free to use, modify, and distribute this project for educational and personal learning purposes.
 
 
