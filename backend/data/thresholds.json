@@ -1,0 +1,8 @@
+{
+  "bin_height_cm": 30.0,
+  "full_alert_percent": 80.0,
+  "warning_percent": 60.0,
+  "odor_alert": 700.0,
+  "temperature_alert_c": 45.0,
+  "humidity_alert_percent": 85.0
+}

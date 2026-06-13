@@ -1,0 +1,5 @@
+id,timestamp,bin_id,location,distance_cm,fill_percent,status,alert,odor,temperature_c,humidity_percent,source
+1,2026-06-12 09:00:00,BIN-001,Campus Gate,24.0,20.0,EMPTY,NORMAL: Bin status is Empty,220,29,55,sample
+2,2026-06-12 09:10:00,BIN-001,Campus Gate,15.0,50.0,HALF_FULL,NORMAL: Bin status is Half Full,330,30,58,sample
+3,2026-06-12 09:20:00,BIN-002,Library Block,8.0,73.33,NEARLY_FULL,NORMAL: Bin status is Nearly Full,510,31,60,sample
+4,2026-06-12 09:30:00,BIN-003,Canteen Area,4.0,86.67,FULL,ALERT: Fill level 86.7% >= 80.0%,780,33,68,sample

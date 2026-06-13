@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Waste Management Dashboard</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">IoT Course Project</p>
+      <h1>Smart Waste Management & Bin Level Detection System</h1>
+      <p class="subtitle">Real-time bin fill percentage, ultrasonic distance, odor, temperature, humidity, alerts, logs and reports.</p>
+    </div>
+    <div class="backend-card">
+      <span class="label">Backend Connection</span>
+      <strong id="connectionText">Checking...</strong>
+      <small>Start backend first, then run this frontend.</small>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel controls-panel">
+      <div>
+        <label for="backendUrl">Backend URL</label>
+        <div class="input-row">
+          <input id="backendUrl" type="text" value="http://127.0.0.1:8000" spellcheck="false" />
+          <button id="saveBackendBtn">Save URL</button>
+          <button id="testBackendBtn" class="secondary">Test</button>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <button id="refreshBtn">Refresh</button>
+        <button id="csvBtn" class="secondary">Download CSV</button>
+        <button id="pdfBtn" class="secondary">Download PDF</button>
+        <button id="clearBtn" class="danger">Clear Logs</button>
+      </div>
+    </section>
+
+    <section class="status-grid">
+      <article class="metric-card important">
+        <span>AQI Style Status</span>
+        <strong id="statusValue">--</strong>
+        <small id="alertText">No data yet</small>
+      </article>
+      <article class="metric-card">
+        <span>Fill Level</span>
+        <strong id="fillValue">--%</strong>
+        <small>Calculated from bin height and distance</small>
+      </article>
+      <article class="metric-card">
+        <span>Distance</span>
+        <strong id="distanceValue">-- cm</strong>
+        <small>HC-SR04 reading</small>
+      </article>
+      <article class="metric-card">
+        <span>Odor / Gas</span>
+        <strong id="odorValue">--</strong>
+        <small>Optional MQ sensor simulation</small>
+      </article>
+      <article class="metric-card">
+        <span>Temperature</span>
+        <strong id="tempValue">-- °C</strong>
+        <small>Optional DHT sensor</small>
+      </article>
+      <article class="metric-card">
+        <span>Humidity</span>
+        <strong id="humidityValue">--%</strong>
+        <small>Optional DHT sensor</small>
+      </article>
+      <article class="metric-card">
+        <span>Total Readings</span>
+        <strong id="totalValue">0</strong>
+        <small>Saved in backend CSV</small>
+      </article>
+      <article class="metric-card">
+        <span>Alert Count</span>
+        <strong id="alertsValue">0</strong>
+        <small>Full/odor/temp/humidity alerts</small>
+      </article>
+    </section>
+
+    <section class="two-column">
+      <article class="panel">
+        <div class="section-heading">
+          <div>
+            <h2>Live Bin Fill</h2>
+            <p>Latest reading from backend</p>
+          </div>
+          <span id="binBadge" class="badge">BIN-001</span>
+        </div>
+        <div class="fill-wrapper">
+          <div class="bin-visual">
+            <div id="binLiquid" class="bin-liquid"></div>
+            <div class="bin-lines"></div>
+          </div>
+          <div class="fill-info">
+            <h3 id="fillBig">--%</h3>
+            <p id="locationText">Location: --</p>
+            <p id="timestampText">Last updated: --</p>
+            <p id="sourceText">Source: --</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="section-heading">
+          <div>
+            <h2>Virtual Simulation</h2>
+            <p>Use this when you do not have actual ESP32 hardware</p>
+          </div>
+        </div>
+        <div class="simulation-grid">
+          <button data-mode="empty">Empty</button>
+          <button data-mode="half">Half Filled</button>
+          <button data-mode="nearly_full">Nearly Full</button>
+          <button data-mode="full" class="danger">Full Bin</button>
+          <button data-mode="random" class="secondary wide">Random Reading</button>
+        </div>
+        <div class="notice" id="simulationNotice">Simulation creates a new reading in the backend CSV.</div>
+      </article>
+    </section>
+
+    <section class="two-column">
+      <article class="panel">
+        <div class="section-heading">
+          <div>
+            <h2>Manual Reading</h2>
+            <p>Add your own ultrasonic/bin reading</p>
+          </div>
+        </div>
+        <form id="manualForm" class="form-grid">
+          <label>Bin ID
+            <input id="manualBinId" value="BIN-001" />
+          </label>
+          <label>Location
+            <input id="manualLocation" value="Campus Gate" />
+          </label>
+          <label>Distance CM
+            <input id="manualDistance" type="number" min="0" step="0.1" value="12" />
+          </label>
+          <label>Odor/Gas
+            <input id="manualOdor" type="number" min="0" step="1" value="300" />
+          </label>
+          <label>Temperature °C
+            <input id="manualTemp" type="number" step="0.1" value="30" />
+          </label>
+          <label>Humidity %
+            <input id="manualHumidity" type="number" min="0" max="100" step="0.1" value="55" />
+          </label>
+          <button class="wide" type="submit">Save Reading</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <div class="section-heading">
+          <div>
+            <h2>Threshold Settings</h2>
+            <p>Change alert and bin calculation values</p>
+          </div>
+        </div>
+        <form id="thresholdForm" class="form-grid">
+          <label>Bin Height CM
+            <input id="binHeight" type="number" min="1" step="0.1" value="30" />
+          </label>
+          <label>Warning %
+            <input id="warningPercent" type="number" min="1" max="100" step="0.1" value="60" />
+          </label>
+          <label>Full Alert %
+            <input id="fullPercent" type="number" min="1" max="100" step="0.1" value="80" />
+          </label>
+          <label>Odor Alert
+            <input id="odorAlert" type="number" min="0" step="1" value="700" />
+          </label>
+          <label>Temperature Alert °C
+            <input id="temperatureAlert" type="number" step="0.1" value="45" />
+          </label>
+          <label>Humidity Alert %
+            <input id="humidityAlert" type="number" min="0" max="100" step="0.1" value="85" />
+          </label>
+          <button class="wide" type="submit">Save Thresholds</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Fill Level Trend</h2>
+          <p>Recent readings from backend</p>
+        </div>
+      </div>
+      <canvas id="trendChart" width="1200" height="360" aria-label="Fill level chart"></canvas>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Recent Waste Bin Logs</h2>
+          <p>Latest CSV records shown in dashboard</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Bin</th>
+              <th>Location</th>
+              <th>Distance</th>
+              <th>Fill</th>
+              <th>Status</th>
+              <th>Alert</th>
+            </tr>
+          </thead>
+          <tbody id="logsBody">
+            <tr><td colspan="7">No readings yet</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Smart Waste Management Dashboard • FastAPI Backend + HTML/CSS/JavaScript Frontend</p>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
